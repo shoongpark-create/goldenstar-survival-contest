@@ -27,7 +27,7 @@ python3 scripts/build_study_pdf.py
 
 `app/index.html`
 
-데이터는 `study_tools/generated/questions.js`를 직접 읽기 때문에 별도 빌드 과정이 없습니다.
+데이터는 저장소 루트의 `generated/questions.js`를 직접 읽기 때문에 별도 빌드 과정이 없습니다.
 
 ## 저장소 구성
 

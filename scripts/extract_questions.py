@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_PDF_PATH = ROOT_DIR / "2026년 제2회 도전골든별_문제집.pdf"
-DEFAULT_OUTPUT_DIR = ROOT_DIR / "study_tools" / "generated"
+DEFAULT_OUTPUT_DIR = ROOT_DIR / "generated"
 
 COURSE_ORDER = {"체험과정": 0, "탐구과정": 1}
 DIFFICULTY_ORDER = {"하": 0, "중": 1, "상": 2, "최상": 3}
