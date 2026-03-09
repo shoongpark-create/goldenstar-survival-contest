@@ -303,7 +303,7 @@ def build_metadata(
 
 def write_outputs(dataset: dict[str, Any], source_pdf: Path, output_dir: Path) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
-    dataset["metadata"]["source_pdf"] = str(source_pdf)
+    dataset["metadata"]["source_pdf"] = source_pdf.name
 
     json_path = output_dir / "questions.json"
     js_path = output_dir / "questions.js"
