@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>도전골든별 학습앱</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="cosmos"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Study Console</p>
+        <h1>도전골든별 학습앱</h1>
+        <p class="hero-copy">
+          월별 범위를 고르고 문제를 풀면, 정답 확인과 오답 누적을 바로 할 수 있습니다.
+        </p>
+      </header>
+
+      <section class="panel filters">
+        <div class="panel-heading">
+          <h2>범위 설정</h2>
+          <p>과정, 월, 난이도, 검색어를 조합해 출제 범위를 좁힙니다.</p>
+        </div>
+        <div class="filter-grid">
+          <label>
+            <span>과정</span>
+            <select id="courseFilter"></select>
+          </label>
+          <label>
+            <span>월</span>
+            <select id="monthFilter"></select>
+          </label>
+          <label>
+            <span>난이도</span>
+            <select id="difficultyFilter"></select>
+          </label>
+          <label>
+            <span>출제 모드</span>
+            <select id="modeFilter">
+              <option value="all">전체 범위</option>
+              <option value="wrong">오답만</option>
+            </select>
+          </label>
+          <label class="wide">
+            <span>검색</span>
+            <input id="searchInput" type="search" placeholder="주제, 문제 키워드 검색" />
+          </label>
+        </div>
+        <div class="toolbar">
+          <button id="nextQuestionButton" class="primary" type="button">랜덤 문제 받기</button>
+          <button id="resetStatsButton" class="ghost" type="button">기록 초기화</button>
+          <p id="scopeLabel" class="scope-label" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="board">
+        <article class="panel question-panel">
+          <div class="meta-row">
+            <div>
+              <p class="meta-kicker">Current Question</p>
+              <h2 id="questionTitle">문제를 불러오세요</h2>
+            </div>
+            <div class="badge" id="questionBadge">대기 중</div>
+          </div>
+
+          <div id="questionNotes" class="question-notes"></div>
+          <div id="questionPrompt" class="question-prompt">
+            범위를 고른 뒤 <strong>랜덤 문제 받기</strong>를 누르면 시작됩니다.
+          </div>
+
+          <label class="answer-box">
+            <span>내 답안</span>
+            <textarea
+              id="answerInput"
+              rows="4"
+              placeholder="정답을 적어보세요."
+              aria-describedby="answerShortcutHint"
+              disabled
+            ></textarea>
+          </label>
+          <p id="answerShortcutHint" class="field-hint">Ctrl/Cmd + Enter로 바로 채점할 수 있습니다.</p>
+
+          <div class="actions">
+            <button id="checkAnswerButton" class="primary" type="button" disabled>채점하기</button>
+            <button id="revealAnswerButton" class="ghost" type="button" disabled>정답 보기</button>
+            <button id="anotherQuestionButton" class="ghost" type="button" disabled>다음 문제</button>
+          </div>
+
+          <div id="feedback" class="feedback hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div id="answerReveal" class="answer-reveal hidden" aria-live="polite" aria-atomic="true"></div>
+
+          <label class="answer-box">
+            <span>학습 메모</span>
+            <textarea
+              id="studyNoteInput"
+              rows="4"
+              placeholder="헷갈린 포인트를 메모해두세요."
+              disabled
+            ></textarea>
+          </label>
+          <button id="saveNoteButton" class="ghost align-left" type="button" disabled>메모 저장</button>
+        </article>
+
+        <aside class="panel stats-panel">
+          <div class="panel-heading">
+            <h2>학습 현황</h2>
+            <p>현재 세션과 로컬 저장 기록을 함께 보여줍니다.</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span>풀이 수</span>
+              <strong id="seenCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>정답 수</span>
+              <strong id="correctCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>오답 수</span>
+              <strong id="wrongCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>정답률</span>
+              <strong id="accuracyRate">0%</strong>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h3>최근 기록</h3>
+            <ul id="historyList" class="history-list"></ul>
+          </div>
+
+          <div class="subpanel">
+            <h3>저장된 메모</h3>
+            <ul id="savedNotesList" class="history-list"></ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="../generated/questions.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

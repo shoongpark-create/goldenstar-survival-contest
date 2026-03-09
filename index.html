@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>도전골든별 출전 준비 센터</title>
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <section class="hero">
+        <p class="eyebrow">Golden Star Prep</p>
+        <h1>도전골든별 출전 준비 센터</h1>
+        <p class="hero-copy">
+          문제집 PDF에서 추출한 1,190문항 데이터와 학습앱, 분석 리포트, 정답 제거 PDF를 한곳에서 바로 확인할 수
+          있습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="./app/">학습앱 시작하기</a>
+          <a class="button ghost" href="./generated/2026년_제2회_도전골든별_학습용_정답제거.pdf">정답 제거 PDF 열기</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>학습앱</h2>
+          <p>과정, 월, 난이도, 검색어로 문제 범위를 줄이고 랜덤 출제, 오답 누적, 메모 저장까지 한 번에 진행합니다.</p>
+          <a class="panel-link" href="./app/">`study_tools/app/` 열기</a>
+        </article>
+
+        <article class="panel">
+          <h2>구조화 데이터</h2>
+          <p>문항, 정답, 난이도, 월별 섹션 정보가 JSON과 브라우저용 JS 형태로 모두 준비돼 있습니다.</p>
+          <div class="link-stack">
+            <a class="panel-link" href="./generated/questions.json">`generated/questions.json`</a>
+            <a class="panel-link" href="./generated/questions.js">`generated/questions.js`</a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>분석 리포트</h2>
+          <p>섹션별 문항 수와 파싱 경고를 확인해서 데이터 품질을 빠르게 검토할 수 있습니다.</p>
+          <a class="panel-link" href="./generated/analysis.md">`generated/analysis.md`</a>
+        </article>
+
+        <article class="panel">
+          <h2>생성 스크립트</h2>
+          <p>PDF 추출, 정답 제거 PDF 생성, 전체 일괄 빌드까지 모두 `study_tools/scripts/`에 정리돼 있습니다.</p>
+          <a class="panel-link" href="./README.md">사용 방법 보기</a>
+        </article>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="stats-heading">
+          <h2>현재 데이터셋 요약</h2>
+          <p id="generatedAt">생성 정보를 불러오는 중입니다.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span>총 섹션</span>
+            <strong id="sectionCount">-</strong>
+          </div>
+          <div class="stat-card">
+            <span>총 문항</span>
+            <strong id="questionCount">-</strong>
+          </div>
+          <div class="stat-card">
+            <span>체험과정</span>
+            <strong id="experienceCount">-</strong>
+          </div>
+          <div class="stat-card">
+            <span>탐구과정</span>
+            <strong id="inquiryCount">-</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./generated/questions.js"></script>
+    <script>
+      const metadata = window.GOLDENSTAR_DATA && window.GOLDENSTAR_DATA.metadata;
+      if (metadata) {
+        document.querySelector("#generatedAt").textContent =
+          "생성 시각: " + metadata.generated_at + " / 경고 수: " + metadata.warning_count;
+        document.querySelector("#sectionCount").textContent = metadata.total_sections;
+        document.querySelector("#questionCount").textContent = metadata.total_questions;
+        document.querySelector("#experienceCount").textContent = metadata.course_counts["체험과정"] || 0;
+        document.querySelector("#inquiryCount").textContent = metadata.course_counts["탐구과정"] || 0;
+      } else {
+        document.querySelector("#generatedAt").textContent = "생성 정보를 불러오지 못했습니다.";
+      }
+    </script>
+  </body>
+</html>
